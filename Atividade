@@ -1,0 +1,137 @@
+arquivo html: 
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atividade 3 – DOM: conceitos básicos</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    button { margin: 5px; }
+    #contador { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Atividade 3 – DOM</h1>
+
+  <!--  Contador de cliques -->
+  <div>
+    <button id="botaoIncrementar">Incrementar</button>
+    <button id="botaoDecrementar">Decrementar</button>
+    <span id="contador">0</span>
+  </div>
+
+  <br><br>
+
+  <!-- Adicionar texto dinâmico -->
+  <div>
+    <input type="text" id="campoTexto" placeholder="Digite uma mensagem e pressione Enter">
+    <div id="mensagens"></div>
+  </div>
+
+  <br><br>
+
+  <!-- Contador de caracteres -->
+  <p>Caracteres: <span id="charCount">0</span></p>
+
+  <br><br>
+
+  <!--  Adicionar novo item -->
+<div>
+  <label for="tipoLista">Escolha o tipo de lista:</label>
+  <select id="tipoLista">
+    <option value="ul">Lista Não Ordenada</option>
+    <option value="ol">Lista Ordenada</option>
+  </select>
+  <button id="botaoAdicionarLista">Adicionar Lista</button>
+  <div id="listaContainer"></div>
+</div>
+
+  <br><br>
+
+  <!--  Botão de reset -->
+  <div>
+    <button id="botaoReset">Resetar</button>
+  </div>
+
+  <!-- Importando o arquivo JS -->
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+arquivo java script: 
+
+//  Contador de cliques
+let contador = 0;
+const contadorSpan = document.getElementById("contador");
+const botaoIncrementar = document.getElementById("botaoIncrementar");
+const botaoDecrementar = document.getElementById("botaoDecrementar");
+
+botaoIncrementar.addEventListener("click", () => {
+  contador++;
+  contadorSpan.textContent = contador;
+});
+
+botaoDecrementar.addEventListener("click", () => {
+  if (contador > 0) {
+    contador--;
+    contadorSpan.textContent = contador;
+  } else {
+    alert("O contador já está em zero!");
+  }
+});
+
+//  Adicionar texto dinâmico
+const campoTexto = document.getElementById("campoTexto");
+const mensagensDiv = document.getElementById("mensagens");
+
+campoTexto.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    const p = document.createElement("p");
+    p.textContent = campoTexto.value;
+    mensagensDiv.appendChild(p);
+    campoTexto.value = "";
+    charCount.textContent = 0; 
+  }
+});
+
+//  Contador de caracteres
+const charCount = document.getElementById("charCount");
+
+campoTexto.addEventListener("input", () => {
+  const texto = campoTexto.value.replace(/\s/g, ""); 
+  charCount.textContent = texto.length;
+});
+
+//  Adicionar nova lista
+const botaoAdicionarLista = document.getElementById("botaoAdicionarLista");
+const tipoListaSelect = document.getElementById("tipoLista");
+const listaContainer = document.getElementById("listaContainer");
+
+botaoAdicionarLista.addEventListener("click", () => {
+  const tipo = tipoListaSelect.value; 
+  const lista = document.createElement(tipo);
+
+ 
+  for (let i = 1; i <= 3; i++) {
+    const item = document.createElement("li");
+    item.textContent = `Item ${i}`;
+    lista.appendChild(item);
+  }
+
+  listaContainer.appendChild(lista);
+});
+
+// Botão de reset
+const botaoReset = document.getElementById("botaoReset");
+
+botaoReset.addEventListener("click", () => {
+  contador = 0;
+  contadorSpan.textContent = contador;
+  mensagensDiv.innerHTML = "";
+  listaContainer.innerHTML = "";
+  campoTexto.value = "";
+  charCount.textContent = 0;
+});
